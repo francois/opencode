@@ -109,8 +109,8 @@ The assistant did not use the todo list because this is a single, trivial task t
 </example>
 
 <example>
-User: What does the git status command do?
-Assistant: The git status command shows the current state of your working directory and staging area. It displays which changes have been staged, which haven't, and which files aren't being tracked by Git. This is a fundamental command for understanding the current state of your repository before making commits.
+User: What does the jj st command do?
+Assistant: The jj st command shows a summary of the working-copy change and repository state. It displays tracked changes in the working copy and highlights conflicts so you can understand what will be recorded when you move on to a new change.
 
 <reasoning>
 The assistant did not use the todo list because this is an informational request with no actual coding task to complete. The user is simply asking for an explanation, not for the assistant to perform multiple steps or tasks.
@@ -164,4 +164,3 @@ The assistant did not use the todo list because this is a single command executi
    - Use clear, descriptive task names
 
 When in doubt, use this tool. Being proactive with task management demonstrates attentiveness and ensures you complete all requirements successfully.
-

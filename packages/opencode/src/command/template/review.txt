@@ -10,16 +10,15 @@ Input: $ARGUMENTS
 
 Based on the input provided, determine which type of review to perform:
 
-1. **No arguments (default)**: Review all uncommitted changes
-   - Run: `git diff` for unstaged changes
-   - Run: `git diff --cached` for staged changes
-   - Run: `git status --short` to identify untracked (net new) files
+1. **No arguments (default)**: Review the current working-copy change
+   - Run: `jj st` for a high-level status summary
+   - Run: `jj diff` for the working-copy diff
 
-2. **Commit hash** (40-char SHA or short hash): Review that specific commit
-   - Run: `git show $ARGUMENTS`
+2. **Revision ID** (change ID or commit hash): Review that specific revision
+   - Run: `jj show $ARGUMENTS`
 
-3. **Branch name**: Compare current branch to the specified branch
-   - Run: `git diff $ARGUMENTS...HEAD`
+3. **Bookmark name**: Compare the working-copy change to the specified bookmark
+   - Run: `jj diff -r $ARGUMENTS..@`
 
 4. **PR URL or number** (contains "github.com" or "pull" or looks like a PR number): Review the pull request
    - Run: `gh pr view $ARGUMENTS` to get PR context
@@ -34,7 +33,7 @@ Use best judgement when processing input.
 **Diffs alone are not enough.** After getting the diff, read the entire file(s) being modified to understand the full context. Code that looks wrong in isolation may be correct given surrounding logic—and vice versa.
 
 - Use the diff to identify which files changed
-- Use `git status --short` to identify untracked files, then read their full contents
+- Use `jj st` to identify files in the working-copy change (new files are auto-tracked unless ignored)
 - Read the full file to understand existing patterns, control flow, and error handling
 - Check for existing style guide or conventions files (CONVENTIONS.md, AGENTS.md, .editorconfig, etc.)
 
